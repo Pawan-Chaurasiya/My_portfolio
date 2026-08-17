@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Orbitron',sans-serif;color:#e5e7eb;}
+
+/* BACKGROUND */
+body::before{
+content:"";position:fixed;width:100%;height:100%;
+background:url('image/bg.gif') center/cover no-repeat;
+filter:blur(6px) brightness(0.5);z-index:-2;
+pointer-events:none;
+}
+body::after{
+content:"";position:fixed;width:100%;height:100%;
+background:rgba(10,15,25,0.6);z-index:-1;
+pointer-events:none;
+}
+
+/* NAVBAR */
+.navbar{
+position:fixed;width:100%;top:0;padding:20px 60px;
+display:flex;justify-content:space-between;align-items:center;
+background:rgba(15,23,42,0.6);
+backdrop-filter:blur(10px);
+z-index:99999;
+}
+
+.logo{color:#3b82f6;}
+.logo span{color:#9ca3af;}
+
+.navbar ul{display:flex;gap:30px;list-style:none;}
+.navbar a{color:#9ca3af;text-decoration:none;transition:0.3s;}
+.navbar a:hover{color:#3b82f6;}
+.navbar a.active{color:#3b82f6;}
+
+/* HAMBURGER */
+.menu-toggle{
+display:none;
+font-size:26px;
+cursor:pointer;
+color:#e5e7eb;
+}
+
+/* MAIN */
+.projects{
+padding:120px 40px;
+display:flex;
+flex-direction:column;
+gap:50px;
+}
+
+/* HEADING */
+.page-title{
+text-align:center;
+font-size:28px;
+margin-bottom:10px;
+}
+
+/* CARD */
+.project-card{
+width:90%;
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:40px;
+padding:40px;
+
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+backdrop-filter:blur(20px);
+
+transition:0.3s;
+}
+
+.project-card:hover{
+transform:translateY(-5px);
+}
+
+.project-card.reverse{
+flex-direction:row-reverse;
+}
+
+/* TEXT */
+.project-text{
+width:50%;
+}
+
+.project-text h2{
+color:#3b82f6;
+margin-bottom:10px;
+}
+
+.project-text p{
+color:#9ca3af;
+font-size:14px;
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:8px 14px;
+border:1px solid #3b82f6;
+color:#3b82f6;
+text-decoration:none;
+font-size:13px;
+}
+
+.btn:hover{
+background:#3b82f6;
+color:#0f172a;
+}
+
+/* IMAGE */
+.project-img{
+width:260px;
+max-width:100%;
+object-fit:contain;
+
+-webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 70%, transparent 100%);
+mask-image: radial-gradient(circle, rgba(0,0,0,1) 70%, transparent 100%);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.project-card{
+flex-direction:column !important;
+text-align:center;
+}
+
+.project-text{
+width:100%;
+}
+
+.project-img{
+width:220px;
+}
+}
+
+/* MOBILE NAV FIX */
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+#nav-links{
+position:absolute;
+top:70px;
+right:20px;
+width:200px;
+
+flex-direction:column;
+background:rgba(15,23,42,0.95);
+backdrop-filter:blur(10px);
+
+border-radius:10px;
+padding:15px;
+
+display:none;
+}
+
+#nav-links.active{
+display:flex;
+}
+
+#nav-links li{
+margin:10px 0;
+}
+}
+
+/* MOBILE FLOW */
+@media(max-width:600px){
+
+.projects{
+padding:100px 20px;
+}
+
+.project-card{
+flex-direction:column !important;
+}
+
+.project-img{
+order:-1;
+width:180px;
+margin-bottom:10px;
+}
+
+.project-text{
+width:100%;
+text-align:center;
+}
+
+.project-text p{
+font-size:13px;
+}
+
+.btn{
+margin-top:12px;
+}
+
+}
+
+
+
+
+/* ================= PROJECTS PAGE ================= */
+
+.projects{
+    padding:120px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:60px;
+}
+
+/* TITLE */
+.page-title{
+    text-align:center;
+    font-size:28px;
+    color:#e5e7eb;
+}
+
+/* ================= EMPTY STATE ================= */
+
+#empty-state{
+    width:100%;
+    min-height:300px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    color:#9ca3af;
+    padding:40px 20px;
+}
+
+#empty-state h2{
+    color:#3b82f6;
+    margin-bottom:10px;
+}
+
+/* ================= PROJECT LIST ================= */
+
+#project-list{
+    display:flex;
+    flex-direction:column;
+    gap:60px;
+}
+
+/* ================= PROJECT CARD ================= */
+
+.project-card{
+    width:90%;
+    max-width:1100px;
+    margin:0 auto;
+
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+
+    padding:40px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+
+    transition:0.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-5px);
+}
+
+/* IMAGE */
+.project-img{
+    width:260px;
+    max-width:100%;
+    object-fit:contain;
+}
+
+/* TEXT */
+.project-text{
+    width:50%;
+}
+
+.project-text h2{
+    color:#3b82f6;
+    margin-bottom:10px;
+}
+
+.project-text p{
+    color:#9ca3af;
+    font-size:14px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 14px;
+
+    border:1px solid #3b82f6;
+    color:#3b82f6;
+
+    text-decoration:none;
+    font-size:13px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#3b82f6;
+    color:#0a0f19;
+}
+
+/* REVERSE CARD */
+.project-card.reverse{
+    flex-direction:row-reverse;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .project-card{
+        flex-direction:column !important;
+        text-align:center;
+        gap:25px;
+        padding:30px;
+    }
+
+    .project-text{
+        width:100%;
+    }
+
+    .project-img{
+        width:200px;
+    }
+}
+
+@media(max-width:600px){
+
+    .projects{
+        padding:100px 20px;
+        gap:40px;
+    }
+
+    .project-img{
+        width:170px;
+    }
+
+    .project-text p{
+        font-size:13px;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1 class="logo">Me  <span>Pawan</span></h1>
+
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+
+    <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="#" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="projects">
+
+    <h1 class="page-title">Projects</h1>
+
+    <!-- EMPTY STATE -->
+    <div id="empty-state">
+        <h2>Projects Coming Soon 🚀</h2>
+        <p>
+            I am currently working on real-world projects.<br>
+            They will be published very soon.
+        </p>
+    </div>
+
+
+
+
+
+
+    <!-- PROJECT LIST -->
+   <div id="project-list">
+
+   
+        <div class="project-card">
+            <img src="image/Dashboard.png" class="project-img">
+
+            <div class="project-text">
+                <h2>Retail Analytics Dashboard</h2>
+                <p>Tools: Excel | MySQL | Python | Power BI | DAX</p>
+                <a href="https://github.com/Pawan-Chaurasiya/retail-sales-analytics.git" class="btn">View Project</a>
+            </div>
+        </div>
+         
+
+        <!-- PROJECT CARD 2 
+        <div class="project-card reverse">
+            <img src="project2.png" class="project-img">
+
+            <div class="project-text">
+                <h2>Data Dashboard</h2>
+                <p>Interactive dashboard using Power BI for data insights.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+        </div>
+        -->
+
+        
+
+    </div>
+
+</section>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
